@@ -1,0 +1,210 @@
+:root{--ink:#fff;--pink:#ff8fb1;--amber:#ffd23f;--bg:linear-gradient(#5b97d6,#3f79bd)}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+html{background:#3f79bd}
+body{background:var(--bg);-webkit-text-size-adjust:100%;color:var(--ink);font-family:Fredoka,system-ui,sans-serif;overflow:hidden;text-align:center}
+h2{font-weight:600;font-size:clamp(1.5rem,6vw,2.2rem)}
+button{-webkit-tap-highlight-color:transparent;touch-action:manipulation;font:inherit;cursor:pointer;color:inherit}
+:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
+.hint{opacity:.85}
+.scene{position:fixed;inset:0;z-index:1;display:none;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:max(20px,env(safe-area-inset-top)) max(20px,env(safe-area-inset-right)) max(20px,env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left))}
+.scene.on{display:flex;animation:fade .6s}
+@keyframes fade{from{opacity:0}}
+
+/* 1. lilin flat */
+.load{letter-spacing:.12em;font-size:1.6rem;font-weight:600;margin-bottom:30px}
+.ld{margin-left:.5em}.ld i{display:inline-block;width:8px;height:8px;margin:0 3px;border-radius:50%;background:#ff5d48;animation:ds 1.2s infinite}
+.ld i:nth-child(2){animation-delay:.15s}.ld i:nth-child(3){animation-delay:.3s}
+.lf{position:absolute;top:-46px;left:50%;margin-left:-9px;width:18px;height:34px;border-radius:50% 50% 50% 50%/65% 65% 35% 35%;background:radial-gradient(circle at 50% 70%,#fff7c9,#ffd23f 55%,#ff7a3d);transform-origin:50% 100%;box-shadow:0 0 22px 8px rgba(255,210,63,.55)}
+.tall .lf{animation:tf 2.4s infinite}.short .lf{animation:sf 2.4s infinite}
+@keyframes tf{0%,25%,80%,100%{transform:scaleY(1)}12%{transform:scaleY(.92) rotate(2deg)}35%,70%{transform:rotate(-12deg) scaleY(.95)}}
+@keyframes sf{0%,25%,92%,100%{transform:scaleY(1);opacity:1}12%{transform:scaleY(.92) rotate(-2deg)}34%{transform:rotate(-68deg) scaleY(.5);opacity:1}42%,86%{transform:rotate(-68deg) scaleY(0);opacity:0}}
+@keyframes ds{50%{transform:translateY(-7px)}}
+.duo{position:relative;display:flex;align-items:flex-end;gap:80px;padding:30px 14px 16px;background:none;border:0}
+.duo::after{content:"";position:absolute;left:-30px;right:-30px;bottom:0;height:5px;border-radius:3px;background:#a05c8e}
+.c{position:relative;border-radius:6px;transform-origin:50% 100%}
+.c::before{content:"";position:absolute;top:-16px;left:50%;width:3px;height:16px;background:#8a4f7d;transform:translateX(-50%)}
+.short{width:78px;height:78px;background:#ff5d48;animation:shiver 2.4s infinite}
+.tall{width:64px;height:140px;background:#f8e6d3;animation:lean 2.4s infinite}
+.face{display:flex;justify-content:center;gap:14px;margin-top:24px;font:600 20px Fredoka,sans-serif;color:#3a1d40}
+.tall .face{gap:16px;margin-top:22px}
+.tall .face i{width:7px;height:9px;border-radius:50%;background:#3a1d40}
+.o{width:11px;height:11px;margin:8px auto 0;border:3px solid #3a1d40;border-radius:50%;animation:mo 2.4s infinite}
+@keyframes mo{0%,25%,75%,100%{transform:scale(0)}35%,65%{transform:scale(1)}}
+@keyframes lean{0%,25%,80%,100%{transform:rotate(0)}35%,70%{transform:rotate(-6deg)}}
+@keyframes shiver{0%,30%,80%,100%{transform:rotate(0)}40%,60%{transform:rotate(-5deg)}50%,70%{transform:rotate(4deg)}}
+.puff{position:absolute;left:158px;top:72px;width:18px;height:18px;border-radius:50%;background:#fff;opacity:0;animation:pf 2.4s infinite}
+@keyframes pf{0%,28%{opacity:0;transform:translateX(0) scale(.5)}38%{opacity:1}72%{opacity:0;transform:translateX(-120px) scale(1.5)}100%{opacity:0}}
+
+/* 2. keypad */
+.dots{display:flex;gap:14px;margin:6px 0}
+.dots i{width:18px;height:18px;border-radius:50%;border:2px solid var(--ink)}
+.dots i.on{background:#ff8fb1;border-color:#fff;animation:tuing .45s}
+.dots.shake{animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-12px)}75%{transform:translateX(12px)}}
+#err{min-height:1.3em;color:#ffd6e4;font-weight:600}
+.pad{display:grid;grid-template-columns:repeat(3,min(76px,19vw));gap:14px}
+.pad button{height:min(76px,19vw);color:#27406b;border-radius:50%;border:0;font-size:1.8rem;font-weight:600;background:rgba(255,255,255,.7);box-shadow:0 4px 0 rgba(39,64,107,.25)}
+.pad button:active{transform:translateY(3px);background:#fff}
+.pad .ghost{font-size:1.4rem}
+.pad button:nth-child(4n+1){background:#ffd1e0}.pad button:nth-child(4n+2){background:#fff0b3}
+.pad button:nth-child(4n+3){background:#c9f2e3}.pad button:nth-child(4n+4){background:#e2d9ff}
+.lock{font-size:3rem;animation:bob 1.6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-8px) rotate(-6deg)}}
+@keyframes tuing{0%{transform:scale(0)}45%{transform:scale(1.25,.8)}65%{transform:scale(.88,1.18)}82%{transform:scale(1.06,.96)}100%{transform:scale(1)}}
+@keyframes jelly{30%{transform:scale(1.2,.8)}60%{transform:scale(.9,1.12)}100%{transform:scale(1)}}
+#s2.on .pad button{animation:tuing .6s both;animation-delay:calc(var(--i)*.05s)}
+#s2 .pad button.hit{animation:jelly .35s;animation-delay:0s}
+
+/* 3. kado + bunga */
+.gift{position:relative;width:170px;height:170px;background:none;border:0;animation:wob 1.6s infinite}
+.gift.open{animation:none}
+@keyframes wob{0%,40%,100%{transform:rotate(0)}10%{transform:rotate(-5deg)}20%{transform:rotate(5deg)}}
+.box{position:absolute;bottom:0;left:10px;width:150px;height:105px;background:var(--pink);border-radius:0 0 10px 10px}
+.box::after,.lid::after{content:"";position:absolute;left:50%;width:22px;margin-left:-11px;top:0;bottom:0;background:var(--amber)}
+.lid{position:absolute;bottom:105px;left:0;width:170px;height:38px;background:#ff6f9a;border-radius:8px;transition:transform .6s cubic-bezier(.3,1.6,.5,1)}
+.lid::before{content:"🎀";position:absolute;top:-30px;left:50%;transform:translateX(-50%);font-size:38px;z-index:1}
+.gift.open .lid{transform:translate(-60px,-90px) rotate(-30deg)}
+#bloom{position:fixed;inset:0;z-index:10;background:#3f79bd;background-image:var(--bg);opacity:0;overflow:hidden;transition:opacity .3s;pointer-events:none}
+#bloom.in{opacity:1}
+#bloom span{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) scale(0);animation:boom .7s cubic-bezier(.1,.9,.3,1.3) forwards}
+#bloom::after{content:"";position:absolute;inset:0;background:#fff;opacity:0;animation:flash .5s .1s}
+@keyframes flash{0%{opacity:.9}100%{opacity:0}}
+#bloom svg{display:block;animation:spin 12s linear infinite}
+@keyframes boom{to{transform:translate(calc(-50% + var(--tx)),calc(-50% + var(--ty))) rotate(var(--r)) scale(1)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* 4. Happy Birthday */
+#s4{color:#fff;overflow-y:auto;justify-content:flex-start;padding:max(8vh,env(safe-area-inset-top)) 20px 50px;gap:14px}
+.lbl{color:#ffd0e0;font-size:.7rem;letter-spacing:.35em}
+#s4 h1{font:400 clamp(2.2rem,9vw,3rem)/1.05 "Playfair Display",Georgia,serif}
+#s4 h1 span{display:block}
+#s4 h1 #nm{font-size:1.2em}
+#s4 h1 em{display:block;font-style:italic;font-weight:500;font-size:1.25em;color:#ffd0e0;text-shadow:0 0 22px rgba(255,255,255,.55)}
+.dt{font-size:.7rem;letter-spacing:.25em;color:#e3f0ff}
+.pill{font-size:.75rem;padding:6px 14px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15)}
+#cake{width:min(62vw,260px);overflow:visible;margin-top:4px}
+#cake .cg{cursor:pointer}
+#cake .fire{transform-box:fill-box;transform-origin:50% 100%;animation:flick .9s ease-in-out infinite alternate;filter:drop-shadow(0 0 4px #ffb02e)}
+@keyframes flick{to{transform:scaleY(.88) rotate(3deg)}}
+#cake .cg.out .fire{display:none}
+.msg{width:min(92vw,420px);margin-top:14px;padding:16px;border-radius:16px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);display:flex;flex-direction:column;gap:6px}
+.msg b{font-size:.95rem}.msg small{font-size:.6rem;letter-spacing:.25em;color:#ffd0e0}
+.mus{position:fixed;z-index:30;right:max(18px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));width:46px;height:46px;border-radius:50%;border:0;background:#ff7fa8;color:#fff;font-size:1.3rem;box-shadow:0 6px 16px rgba(0,0,0,.4)}
+.pop{position:fixed;z-index:20;pointer-events:none;animation:pop 1s ease-out forwards}
+@keyframes pop{to{transform:translate(var(--dx),var(--dy)) rotate(var(--r)) scale(.4);opacity:0}}
+/* 5. amplop */
+#s5,#s6{color:#fff8f0}
+#s5 h2{font:400 clamp(1.6rem,7vw,2.2rem)/1.2 "Playfair Display",Georgia,serif;letter-spacing:.03em}
+#s5 h2 em{display:block;font-size:.8em}
+.env{position:relative;width:min(70vw,260px);aspect-ratio:3/2;transform:rotate(-5deg);background:none;border:0;margin:20px 0;filter:drop-shadow(0 12px 14px rgba(15,35,70,.4));transition:transform .3s}
+.env:hover{transform:rotate(-3deg) scale(1.03)}
+.env>*{position:absolute;inset:0}
+.eb{background:#6c8636;border-radius:4px}
+.pp{background:#fff8f0;inset:6px 10px;transition:transform .8s .5s ease-out;border-radius:3px}
+.el{background:#7d9a3c;clip-path:polygon(0 0,52% 52%,0 100%)}
+.er{background:#758f38;clip-path:polygon(100% 0,48% 52%,100% 100%)}
+.ed{background:#86a244;clip-path:polygon(0 100%,50% 48%,100% 100%)}
+.ef{background:#8aa347;clip-path:polygon(0 0,100% 0,50% 58%);transform-origin:50% 0;transition:transform .6s;z-index:5}
+.env .sprig{inset:auto;left:50%;top:26%;width:20%;transform:translateX(-50%);z-index:6;transition:opacity .3s}
+.env .seal{inset:auto;left:50%;top:58%;width:15%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:#ec6f98;box-shadow:inset 0 0 0 3px #f59ab8;z-index:6;display:grid;place-items:center;color:#fff;transition:opacity .3s}
+.env.open .ef{transform:rotateX(180deg);z-index:0}
+.env.open .pp{transform:translateY(-55%)}
+.env.open .seal,.env.open .sprig{opacity:0}
+.tapnote{font-size:.85rem}
+/* 6. album */
+.book{position:relative;width:min(96vw,520px);height:min(145vw,720px,80dvh);perspective:1400px;filter:drop-shadow(0 14px 18px rgba(15,35,70,.4))}
+.pgx{position:absolute;inset:0;background:#fff8ee;border-radius:4px 14px 14px 4px;display:flex;align-items:center;justify-content:center;color:#6b2a3d;padding:14px;overflow:hidden}
+#pg{width:100%;display:flex;flex-direction:column;align-items:center;gap:18px;margin:auto}
+.cover{position:absolute;inset:0;transform-origin:left center;transform-style:preserve-3d;transition:transform 1s cubic-bezier(.5,0,.2,1);cursor:pointer}
+.cover>div{position:absolute;inset:0;border-radius:4px 14px 14px 4px;backface-visibility:hidden}
+.cf{background:linear-gradient(90deg,#55702a 0 7%,#6c8636 7%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:#fff8f0}
+.cf b{font:700 1.6rem/1.1 Gaegu,"Comic Sans MS",cursive;max-width:70%}
+.cf small{opacity:.85}
+.seal2{width:46px;height:46px;border-radius:50%;background:#ec6f98;box-shadow:inset 0 0 0 3px #f59ab8;display:grid;place-items:center}
+.cb{background:#e8d9bf;transform:rotateY(180deg)}
+.book.open .cover{transform:rotateY(-168deg);cursor:default}
+.pol{position:relative;width:66%;background:#fff;padding:10px 10px 38px;box-shadow:0 6px 14px rgba(0,0,0,.2);transform:rotate(var(--rot,-3deg))}
+.pol::before{content:"";position:absolute;top:-10px;left:50%;width:70px;height:20px;margin-left:-35px;background:rgba(255,143,177,.55);transform:rotate(-3deg)}
+.pol img,.ph{display:block;width:100%;aspect-ratio:1;object-fit:cover;background:#f6d6e0}
+.ph{display:grid;place-items:center;font-size:5rem}
+.cap{position:absolute;bottom:9px;left:0;right:0;font:700 .85rem Gaegu,"Comic Sans MS",cursive;color:#8a4b5e}
+.wish{font:400 .95rem/1.35 Gaegu,"Comic Sans MS",cursive;max-width:92%}
+.turn{animation:turn .5s}
+@keyframes turn{from{opacity:0;transform:translateX(var(--dir,30px)) rotate(6deg)}}
+.ctl{font-family:Gaegu,"Comic Sans MS",cursive;font-size:1.1rem;display:flex;align-items:center;gap:18px;visibility:hidden}.ctl.on{visibility:visible}
+.ctl button{min-width:48px;height:48px;padding:0 14px;border-radius:999px;border:0;background:#fff8ee;color:#6b2a3d;font-size:1.4rem;font-weight:600}
+.mus.off{opacity:.55}
+/* 7. ticket + kembang api */
+#fw{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.tkw{position:relative;z-index:1;width:min(92vw,440px);filter:drop-shadow(0 14px 20px rgba(10,30,70,.45));animation:tkin 1s cubic-bezier(.2,1.4,.4,1) both;transform:rotate(-2deg)}
+@keyframes tkin{from{opacity:0;transform:translateY(-60px) rotate(-9deg) scale(.8)}}
+.ticket{display:grid;grid-template-columns:74% 26%;background:#fff8ee;color:#1d3f78;border-radius:14px;overflow:hidden;-webkit-mask:radial-gradient(circle 11px at 74% 0,#0000 98%,#000) top/100% 51% no-repeat,radial-gradient(circle 11px at 74% 100%,#0000 98%,#000) bottom/100% 51% no-repeat;mask:radial-gradient(circle 11px at 74% 0,#0000 98%,#000) top/100% 51% no-repeat,radial-gradient(circle 11px at 74% 100%,#0000 98%,#000) bottom/100% 51% no-repeat}
+.tk-main{padding:22px 16px 18px;text-align:left;display:flex;flex-direction:column;gap:6px;background:linear-gradient(#ff8fb1,#ff8fb1) top/100% 6px no-repeat}
+.tk-main small{letter-spacing:.2em;font-size:.65rem;color:#ff6f9a;font-weight:600}
+.tk-main h2{font:italic 600 clamp(1.5rem,7vw,2rem)/1.1 "Playfair Display",Georgia,serif}
+.tk-main p{font-size:.85rem}.tk-sub{opacity:.7;font-size:.65rem!important}
+.tk-stub{border-left:2px dashed #cdbba3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:10px 8px}
+.bar{width:100%;height:56px;background:repeating-linear-gradient(90deg,#1d3f78 0 2px,transparent 2px 4px,#1d3f78 4px 5px,transparent 5px 8px,#1d3f78 8px 11px,transparent 11px 13px)}
+.tk-stub small{font-size:.55rem;letter-spacing:.08em}
+@media (max-height:620px){.scene{gap:10px}.pad{gap:8px}.pad button{height:54px}.duo{transform:scale(.8)}#cake{width:min(46vw,200px)}}
+@media (min-width:900px){#cake{width:300px}}
+@media (prefers-reduced-motion:reduce){.c,.o,.puff,.gift,#bloom svg,.lock,.pad button,#s5 .env,.env .seal,.env .sprig,.tapnote,#s5 h2{animation:none!important}}
+
+/* animasi amplop */
+@keyframes envIn{0%{transform:rotate(-5deg) scale(0)}45%{transform:rotate(-5deg) scale(1.25,.8)}65%{transform:rotate(-5deg) scale(.88,1.18)}82%{transform:rotate(-5deg) scale(1.06,.96)}100%{transform:rotate(-5deg) scale(1)}}
+@keyframes envHop{0%,60%,100%{transform:rotate(-5deg)}68%{transform:rotate(-5deg) scale(1.1,.88)}80%{transform:rotate(-9deg) translateY(-24px) scale(.95,1.08)}90%{transform:rotate(-3deg) scale(1.06,.94)}95%{transform:rotate(-5deg) scale(.98,1.03)}}
+@keyframes envPop{0%{transform:rotate(-5deg)}30%{transform:rotate(-5deg) scale(1.2,.8)}60%{transform:rotate(-5deg) scale(.92,1.1)}100%{transform:rotate(-5deg)}}
+@keyframes beat{50%{transform:translate(-50%,-50%) scale(1.2)}}
+@keyframes sway{0%,100%{transform:translateX(-50%) rotate(-8deg)}50%{transform:translateX(-50%) rotate(8deg)}}
+@keyframes nudge{50%{transform:translate(-5px,-5px)}}
+#s5.on .env{animation:envIn .7s both,envHop 2.4s 1.2s infinite}
+#s5 .env:active{animation:none;transform:rotate(-5deg) scale(.92,1.06)}
+#s5 .env.open{animation:envPop .6s both}
+.env .seal{animation:beat 1.2s ease-in-out infinite}
+.env .sprig{transform-origin:50% 100%;animation:sway 2s ease-in-out infinite}
+#s5 h2{animation:tuing .7s both}
+.tapnote{animation:nudge 1.2s ease-in-out infinite}
+
+/* ticket bisa dibuka */
+@keyframes tkHop{0%,70%,100%{transform:rotate(-2deg)}78%{transform:rotate(-2deg) scale(1.06,.94)}86%{transform:rotate(-5deg) translateY(-16px) scale(.97,1.05)}94%{transform:rotate(-2deg) scale(1.04,.96)}}
+@keyframes tkOpen{0%{transform:rotate(-2deg)}35%{transform:rotate(0) scale(1.15,.88)}100%{transform:rotate(0) scale(1.5);opacity:0}}
+.tkw{cursor:pointer;animation:tkin 1s cubic-bezier(.2,1.4,.4,1) both,tkHop 2.6s 1.5s infinite}
+.tkw.open{animation:tkOpen .8s both}
+/* kupon */
+#s8,#s9{overflow-y:auto;justify-content:safe center}
+.btn{border:0;border-radius:999px;padding:12px 28px;font:600 1.05rem Fredoka,sans-serif;background:#ffd23f;color:#27406b;box-shadow:0 4px 0 rgba(15,35,70,.3)}
+.btn:disabled{opacity:.5;box-shadow:none}
+.btn:not(:disabled){animation:tuing .5s}
+.vgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;width:min(94vw,440px)}
+#s8.on .vc{animation:tuing .6s both;animation-delay:calc(var(--i)*.07s)}
+#s8 .vc.hit{animation:jelly .35s;animation-delay:0s}
+#s8 .vc.no{animation:shake .4s;animation-delay:0s}
+.vres{display:flex;flex-direction:column;gap:14px;align-items:center}
+.shot{font:700 1.7rem/1.2 Gaegu,"Comic Sans MS",cursive;animation:bob 1.6s ease-in-out infinite}
+@media (max-height:620px){.vc{height:100px}.vm .em{font-size:1.5rem}}
+@media (prefers-reduced-motion:reduce){.vc,.vr,.shot,.tkw,.btn{animation:none!important}.cfx{display:none}}
+
+/* kupon = tiket lucu */
+.vc{position:relative;display:block;height:124px;padding:0;border:0;background:none;color:#1d3f78;font:600 .95rem/1.15 Fredoka,sans-serif;filter:drop-shadow(0 5px 0 rgba(15,35,70,.28))}
+.vi{display:grid;grid-template-rows:1fr 34px;height:100%;background:#fff8ee;border-radius:14px;-webkit-mask:radial-gradient(circle 8px at 0 calc(100% - 34px),#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 8px at 100% calc(100% - 34px),#0000 98%,#000) right/51% 100% no-repeat;mask:radial-gradient(circle 8px at 0 calc(100% - 34px),#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 8px at 100% calc(100% - 34px),#0000 98%,#000) right/51% 100% no-repeat}
+.vm{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:10px 12px 6px;text-align:center}
+.vm .em{font-size:2rem}
+.vc:nth-child(6n+1) .vm{background:#ffd1e0}.vc:nth-child(6n+2) .vm{background:#fff0b3}.vc:nth-child(6n+3) .vm{background:#c9f2e3}
+.vc:nth-child(6n+4) .vm{background:#e2d9ff}.vc:nth-child(6n+5) .vm{background:#ffe0c2}.vc:nth-child(6n+6) .vm{background:#cfe8ff}
+.vs{border-top:2px dashed #cdbba3;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 14px}
+.vs .bar{width:48%;height:14px}.vs small{font-size:.55rem;letter-spacing:.08em}
+.vc.sel .vi{box-shadow:inset 0 0 0 3px #ff6f9a}
+.vc.sel::after{content:"✓";position:absolute;top:-8px;right:-8px;width:28px;height:28px;border-radius:50%;background:#ff6f9a;color:#fff;display:grid;place-items:center;font-weight:700}
+.vr{width:min(88vw,380px);filter:drop-shadow(0 5px 0 rgba(15,35,70,.28));animation:tuing .7s both;animation-delay:calc(var(--i)*.25s + .2s)}
+.vri{display:grid;grid-template-columns:74% 26%;background:#fff8ee;color:#1d3f78;border-radius:14px;-webkit-mask:radial-gradient(circle 9px at 74% 0,#0000 98%,#000) top/100% 51% no-repeat,radial-gradient(circle 9px at 74% 100%,#0000 98%,#000) bottom/100% 51% no-repeat;mask:radial-gradient(circle 9px at 74% 0,#0000 98%,#000) top/100% 51% no-repeat,radial-gradient(circle 9px at 74% 100%,#0000 98%,#000) bottom/100% 51% no-repeat}
+.vl{display:flex;align-items:center;gap:12px;padding:18px 14px 14px;text-align:left;background:linear-gradient(#ff8fb1,#ff8fb1) top/100% 5px no-repeat}
+.vl .em{font-size:2.2rem}.vl small{display:block;font-size:.6rem;letter-spacing:.2em;color:#ff6f9a;font-weight:600}.vl b{font-size:1.1rem}
+.vrs{border-left:2px dashed #cdbba3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:8px}
+.vrs .bar{height:40px}.vrs small{font-size:.55rem;letter-spacing:.08em}
+/* confetti di halaman kue */
+#conf{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.cfx{position:absolute;top:-4vh;opacity:.85;animation:cfall linear infinite}
+@keyframes cfall{to{transform:translate(var(--dx),112vh) rotate(var(--r))}}
+/* lilin bersih saat diklik */
+#cake,#cake *{outline:none!important;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
